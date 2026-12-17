@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.madrasatuna.momo",
+      "sha256_cert_fingerprints": [
+        "INSERISCI_QUI_IMPRONTA_SHA256_CON_DUE_PUNTI"
+      ]
+    }
+  }
+]

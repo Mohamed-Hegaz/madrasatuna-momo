@@ -26,7 +26,7 @@
     },
     {
       "src": "/screenshot-mobile.png",
-      "sizes": "720x1280",
+      "sizes": "348x580",
       "type": "image/png",
       "form_factor": "narrow"
     }

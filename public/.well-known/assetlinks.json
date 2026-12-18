@@ -1,12 +1,8 @@
-[
-  {
-    "relation": ["delegate_permission/common.handle_all_urls"],
-    "target": {
-      "namespace": "android_app",
-      "package_name": "com.madrasatuna.momo",
-      "sha256_cert_fingerprints": [
-        "INSERISCI_QUI_IMPRONTA_SHA256_CON_DUE_PUNTI"
-      ]
-    }
-  }
-]
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.madrasatuna.momo",
+        "sha256_cert_fingerprints": ["DB:BC:9A:E0:79:09:3D:DA:F5:A7:FB:1C:39:4F:4F:66:9B:0A:89:81:91:29:95:F9:89:D9:C9:35:B8:AC:F5:8D"]
+      }
+    }]

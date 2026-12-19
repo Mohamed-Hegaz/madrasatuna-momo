@@ -4337,10 +4337,12 @@ selectedTeacherSubject = null;
     }
 
     // ==================== INITIALIZATION ====================
-    window.addEventListener('DOMContentLoaded', () => {
-      // Ensure DB starts clean with only Admin account if untouched
-      DB = loadDB();
-    });
+   window.addEventListener('DOMContentLoaded', () => {
+  // Ensure DB starts clean with only Admin account if untouched
+  DB = loadDB();
+  syncDBFromServer();
+});
+
   </script>
   <script>
   if ('serviceWorker' in navigator) {

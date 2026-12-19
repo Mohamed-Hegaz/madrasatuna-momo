@@ -581,7 +581,60 @@
     let selectedClassId = null;
     let selectedStudentProfileId = null;
 
+    let remoteSyncTimer = null;
+
+function pushStateToServer(stateObj) {
+  clearTimeout(remoteSyncTimer);
+  remoteSyncTimer = setTimeout(() => {
+    fetch('/api/state', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(stateObj)
+    }).catch((err) => console.error('PUT /api/state fallita:', err));
+  }, 200);
+}
+
+function saveDB(dbObj) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(dbObj));
+  pushStateToServer(dbObj);
+}
+
+function normalizeDB(parsed) {
+  const base = { ...getInitialEmptyDB(), ...(parsed || {}) };
+  if (!base.users || !base.users.find((u) => u.id === 'admin_root')) {
+    base.users = [ADMIN_ACCOUNT, ...(base.users || [])];
+  }
+  return base;
+}
+
+async function syncDBFromServer() {
+  try {
+    const res = await fetch('/api/state', { cache: 'no-store' });
+    if (!res.ok) return;
+    const data = await res.json();
+    const remote = data && typeof data === 'object' ? (data.payload ?? data) : {};
+
+    const local = loadDB();
+    const remoteHasClasses = Array.isArray(remote.classes) && remote.classes.length > 0;
+    const localHasClasses = Array.isArray(local.classes) && local.classes.length > 0;
+
+    if (remoteHasClasses) {
+      const merged = normalizeDB(remote);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+      // Se hai una funzione di render globale (es. renderApp()), chiamala qui
+      if (typeof renderApp === 'function') renderApp();
+    } else if (localHasClasses) {
+      // Prima migrazione: manda "22" e "momo" su Supabase
+      pushStateToServer(local);
+    }
+  } catch (err) {
+    console.error('GET /api/state fallita:', err);
+  }
+}
+
+
     function loadDB() {
+
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) {

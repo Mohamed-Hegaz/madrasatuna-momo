@@ -619,14 +619,14 @@ async function syncDBFromServer() {
     const localHasClasses = Array.isArray(local.classes) && local.classes.length > 0;
 
     if (remoteHasClasses) {
-      const merged = normalizeDB(remote);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
-      // Se hai una funzione di render globale (es. renderApp()), chiamala qui
-      if (typeof renderApp === 'function') renderApp();
-    } else if (localHasClasses) {
-      // Prima migrazione: manda "22" e "momo" su Supabase
-      pushStateToServer(local);
-    }
+  const merged = normalizedDB(remote);
+  DB = merged;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+  if (typeof renderClasses === 'function') renderClasses();
+  if (typeof renderDashboard === 'function') renderDashboard();
+  if (typeof renderActiveView === 'function') renderActiveView();
+}
+
   } catch (err) {
     console.error('GET /api/state fallita:', err);
   }

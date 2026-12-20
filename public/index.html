@@ -594,10 +594,12 @@ function pushStateToServer(stateObj) {
   }, 200);
 }
 
-function saveDB(dbObj) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(dbObj));
-  pushStateToServer(dbObj);
+function saveDB(dbObj = DB) {
+  const target = dbObj || DB;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(target));
+  pushStateToServer(target);
 }
+
 
 function normalizeDB(parsed) {
   const base = { ...getInitialEmptyDB(), ...(parsed || {}) };

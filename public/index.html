@@ -1173,7 +1173,7 @@ selectedTeacherSubject = null;
             teacherIds: [],
             studentIds: []
           });
-          saveDB();
+          saveDB(DB);
           closeModal();
           renderActiveView();
           showToast(`تم إنشاء الفصل "${name}" بنجاح`);
@@ -1194,7 +1194,7 @@ selectedTeacherSubject = null;
       showConfirm('حذف الفصل الدراسي', `هل أنت متأكد من رغبتك في حذف الفصل "${cls.name}"؟ سيتم إزالة ارتباط الطلاب والمعلمين بهذا الفصل.`, () => {
         DB.classes = DB.classes.filter((c) => c.id !== classId);
         DB.timetable = DB.timetable.filter((t) => t.classId !== classId);
-        saveDB();
+        saveDB(DB);
         selectedClassId = null;
         renderActiveView();
         showToast('تم حذف الفصل بنجاح', 'info');

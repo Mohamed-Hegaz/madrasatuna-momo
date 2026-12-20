@@ -619,7 +619,7 @@ async function syncDBFromServer() {
     const localHasClasses = Array.isArray(local.classes) && local.classes.length > 0;
 
    if (remoteHasClasses) {
-  const merged = normalizedDB(remote);
+  const merged = normalizeDB(remote);
   DB = merged;
   localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
   if (!localHasClasses && !sessionStorage.getItem('madrasatuna_reloaded_once')) {

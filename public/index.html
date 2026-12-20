@@ -618,14 +618,18 @@ async function syncDBFromServer() {
     const remoteHasClasses = Array.isArray(remote.classes) && remote.classes.length > 0;
     const localHasClasses = Array.isArray(local.classes) && local.classes.length > 0;
 
-    if (remoteHasClasses) {
+   if (remoteHasClasses) {
   const merged = normalizedDB(remote);
   DB = merged;
   localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
-  if (typeof renderClasses === 'function') renderClasses();
-  if (typeof renderDashboard === 'function') renderDashboard();
+  if (!localHasClasses && !sessionStorage.getItem('madrasatuna_reloaded_once')) {
+    sessionStorage.setItem('madrasatuna_reloaded_once', '1');
+    location.reload();
+    return;
+  }
   if (typeof renderActiveView === 'function') renderActiveView();
 }
+
 
   } catch (err) {
     console.error('GET /api/state fallita:', err);
